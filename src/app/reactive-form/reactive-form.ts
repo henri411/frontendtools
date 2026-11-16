@@ -37,11 +37,11 @@ constructor(){
     lastName: new FormControl('Kivi',[Validators.required, 
     Validators.minLength(2),Validators.pattern('^[a-öA-Ö]*$')]),
     personID: new FormControl('Person id',[Validators.required, 
-    Validators.minLength(2),Validators.pattern('^[a-öA-Ö]*$')]),
-    accept: new FormControl(false, [Validators.requiredTrue]),
+    Validators.minLength(2),Validators.pattern('^[0-9]{6}-[0-9]{3}[A-Z]$')]),
     email: new FormControl('email',[Validators.required, Validators.email]),
     password: new FormControl('',[Validators.required, Validators.minLength(6)]),
-    password2: new FormControl('',[Validators.required, Validators.minLength(6)])
+    password2: new FormControl('',[Validators.required, Validators.minLength(6)]),
+    accept: new FormControl(false, [Validators.requiredTrue])
     }, { validators: this.passwordsMatchValidator });
 
 }

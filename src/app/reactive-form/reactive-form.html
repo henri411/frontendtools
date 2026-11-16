@@ -29,15 +29,15 @@
    
   </mat-form-field>
   <mat-form-field class="field-full-width">
-    <input matInput type="text" inputmode="numeric" pattern="[0-9]*" minlength="2" class="inputfield" placeholder="Person ID" formControlName="personID">
+    <input matInput type="text" inputmode="numeric" pattern="[0-9]{6}-[0-9]{3}[A-Z]" minlength="2" class="inputfield" placeholder="Person ID" formControlName="personID">
     @if (personID?.hasError('required')) {
       <mat-error>Person ID is required</mat-error>
     }
-    @if (personID?.hasError('minlength')) {
+        @if (personID?.hasError('minlength')) {
       <mat-error>Person ID must be at least 2 characters long</mat-error>
     }
     @if (personID?.hasError('pattern')) {
-      <mat-error>Person ID must contain only numbers</mat-error>
+      <mat-error>Person ID must be in the format XXXXXX-XXXA</mat-error>
     }
     
   </mat-form-field>
