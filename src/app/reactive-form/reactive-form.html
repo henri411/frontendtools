@@ -1,0 +1,78 @@
+<p>reactive-form works!</p>
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+  <mat-form-field class="field-full-width">
+
+    <input matInput class="inputfield" placeholder="First Name" formControlName="firstName">
+    @if (firstName?.hasError('required')) {
+      <mat-error>First Name is required</mat-error>
+    }
+    @if (firstName?.hasError('minlength')) {
+      <mat-error>First Name must be at least 2 characters long</mat-error>
+    }
+    @if (firstName?.hasError('pattern')) {
+      <mat-error>First Name must contain only letters</mat-error>
+    }
+    </mat-form-field>
+    <mat-form-field class="field-full-width">
+    <input matInput class="inputfield" placeholder="Last Name" formControlName="lastName">
+    @if (lastName?.hasError('required')) {
+      <mat-error>Last Name is required</mat-error>
+    }
+    @if (lastName?.hasError('minlength')) {
+      <mat-error>Last Name must be at least 2 characters long</mat-error>
+    }
+    @if (lastName?.hasError('pattern')) {
+      <mat-error>Last Name must contain only letters</mat-error>
+    }
+
+   
+  </mat-form-field>
+  <mat-form-field class="field-full-width">
+    <input matInput class="inputfield" placeholder="Person ID" formControlName="personID">
+    @if (personID?.hasError('required')) {
+      <mat-error>Person ID is required</mat-error>
+    }
+    @if (personID?.hasError('minlength')) {
+      <mat-error>Person ID must be at least 2 characters long</mat-error>
+    }
+    @if (personID?.hasError('pattern')) {
+      <mat-error>Person ID must contain only letters</mat-error>
+    }
+    
+  </mat-form-field>
+   <mat-form-field>
+    <input matInput class="inputfield" placeholder="Email" formControlName="email">
+    @if (email?.hasError('required')) {
+      <mat-error>Email is required</mat-error>
+    }
+    @if (email?.hasError('email')) {
+      <mat-error>Invalid email format</mat-error>
+    }   
+  </mat-form-field>
+ 
+    <mat-form-field>
+    <input matInput type="password" placeholder="Password" formControlName="password">  
+    @if (password?.hasError('required')) {
+      <mat-error>Password is required</mat-error>
+    }
+    @if (password?.hasError('minlength')) {
+      <mat-error>Password must be at least 6 characters long</mat-error>
+    }   
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput type="password" placeholder="Confirm Password" formControlName="password2">  
+    @if (password2?.hasError('required')) {
+      <mat-error>Password is required</mat-error>
+    }
+    @if (password?.hasError('minlength')) {
+      <mat-error>Password must be at least 6 characters long</mat-error>
+    }   
+  </mat-form-field>
+
+  <mat-checkbox formControlName="accept">I accept the terms and conditions</mat-checkbox>
+  <button mat-raised-button color="primary" type="submit" [disabled]="!profileForm.valid">Submit</button>
+  
+</form>
+

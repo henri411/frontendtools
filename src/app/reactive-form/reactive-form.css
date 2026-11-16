@@ -1,0 +1,27 @@
+:host {
+	position: fixed;
+	top: 0;
+	left: 0;
+	margin: 0;
+	padding: 0;
+}
+.inputfield,
+mat-form-field:has(input[type="password"]) {
+    margin: 5px;        
+	display: block;
+}
+
+.field-full-width{
+	width: 100%;
+}
+
+button[type="submit"],
+.submit-button {
+	position: fixed !important;
+	left: 16px !important;
+	bottom: 16px !important;
+	right: auto !important;
+	top: auto !important;
+	margin: 0 !important;
+	z-index: 1000;
+}

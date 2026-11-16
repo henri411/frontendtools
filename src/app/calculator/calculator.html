@@ -1,0 +1,11 @@
+<div class="container"> 
+<input class="result" type="text" value="{{displayValue}}" readonly>
+<mat-grid-list cols="4" rowHeight="2:1">
+@for (button of buttons; track button) {
+    <mat-grid-tile>
+        <button mat-raised-button (click)="addValue(button)">{{button}}</button>
+    </mat-grid-tile>
+}
+</mat-grid-list>
+</div>
+
