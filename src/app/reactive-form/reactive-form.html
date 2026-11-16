@@ -3,6 +3,7 @@
 
   <mat-form-field class="field-full-width">
 
+    <mat-label>First Name</mat-label>
     <input matInput class="inputfield" placeholder="First Name" formControlName="firstName">
     @if (firstName?.hasError('required')) {
       <mat-error>First Name is required</mat-error>
@@ -15,6 +16,7 @@
     }
     </mat-form-field>
     <mat-form-field class="field-full-width">
+    <mat-label>Last Name</mat-label>
     <input matInput class="inputfield" placeholder="Last Name" formControlName="lastName">
     @if (lastName?.hasError('required')) {
       <mat-error>Last Name is required</mat-error>
@@ -29,6 +31,7 @@
    
   </mat-form-field>
   <mat-form-field class="field-full-width">
+    <mat-label>Person ID</mat-label>
     <input matInput type="text" inputmode="numeric" pattern="[0-9]{6}-[0-9]{3}[A-Z]" minlength="2" class="inputfield" placeholder="Person ID" formControlName="personID">
     @if (personID?.hasError('required')) {
       <mat-error>Person ID is required</mat-error>
@@ -42,6 +45,7 @@
     
   </mat-form-field>
    <mat-form-field>
+    <mat-label>Email</mat-label>
     <input matInput class="inputfield" placeholder="Email" formControlName="email">
     @if (email?.hasError('required')) {
       <mat-error>Email is required</mat-error>
@@ -52,6 +56,7 @@
   </mat-form-field>
  
     <mat-form-field>
+    <mat-label>Password</mat-label>
     <input matInput type="password" placeholder="Password" formControlName="password">  
     @if (password?.hasError('required')) {
       <mat-error>Password is required</mat-error>
@@ -62,6 +67,7 @@
   </mat-form-field>
 
   <mat-form-field>
+    <mat-label>Confirm Password</mat-label>
     <input matInput type="password" placeholder="Confirm Password" formControlName="password2">  
     @if (password2?.hasError('required')) {
       <mat-error>Password is required</mat-error>
