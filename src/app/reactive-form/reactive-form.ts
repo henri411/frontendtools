@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -40,12 +40,34 @@ constructor(){
     Validators.minLength(2),Validators.pattern('^[a-öA-Ö]*$')]),
     accept: new FormControl(false, [Validators.requiredTrue]),
     email: new FormControl('email',[Validators.required, Validators.email]),
-    password: new FormControl('password',[Validators.required, Validators.minLength(6)]),
-    password2: new FormControl('password2',[Validators.required, Validators.minLength(6)])
-  });
+    password: new FormControl('',[Validators.required, Validators.minLength(6)]),
+    password2: new FormControl('',[Validators.required, Validators.minLength(6)])
+    }, { validators: this.passwordsMatchValidator });
 
 }
-get firstName() {
+
+private passwordsMatchValidator(group: AbstractControl): ValidationErrors | null {
+  const password = group.get('password')?.value;
+    const password2Control = group.get('password2');
+    const password2 = password2Control?.value;
+
+    const errors = password2Control?.errors ?? {};
+    if (!password || !password2 || password === password2) {
+        if ('passwordMismatch' in errors) {
+            const { passwordMismatch, ...remainingErrors } = errors;
+            password2Control?.setErrors(
+                Object.keys(remainingErrors).length ? remainingErrors : null,
+                { emitEvent: false }
+            );
+        }
+        return null;
+    }
+
+    password2Control?.setErrors({ ...errors, passwordMismatch: true }, { emitEvent: false });
+    return { passwordMismatch: true };
+}
+
+get firstName() { 
     return this.profileForm.get('firstName'); 
 }
 get lastName() {
@@ -57,11 +79,16 @@ get personID() {
 get email() {
     return this.profileForm.get('email'); 
 }
-get password() {
+get password() {    
     return this.profileForm.get('password'); 
 }
 get password2() {
     return this.profileForm.get('password2'); 
+}
+get passwordMismatch() {
+    return this.profileForm.hasError('passwordMismatch') &&
+    (!!this.password?.touched || !!this.password?.dirty ||
+     !!this.password2?.touched || !!this.password2?.dirty);
 }
 get accept() {
     return this.profileForm.get('accept'); 
