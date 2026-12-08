@@ -9,6 +9,7 @@ import { CharacterList } from './character-list/character-list';
 import { Login } from './login/login';
 import { AdminPage } from './admin-page/admin-page';
 import { authGuard } from './services/auth-guard';
+import { Frontendtentti } from './frontendtentti/frontendtentti';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/reactive-form', pathMatch: 'full'}, // Empty path
@@ -19,5 +20,6 @@ export const routes: Routes = [
   {path: 'character-list',component: CharacterList}, // Character List path
   {path: 'login', component: Login}, // Login path
   {path:'admin',component: AdminPage,canActivate: [authGuard]}, // Admin path
+  {path:'frontendtentti',component: Frontendtentti},
   {path: '**', component: PageNotFound},
 ];
