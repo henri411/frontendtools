@@ -1,0 +1,32 @@
+<p>login works!</p>
+
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <mat-form-field style="width: 100%">
+        <mat-label>Email</mat-label>
+        <input matInput class="inputfield" placeholder="Email" formControlName="email">
+        @if (email?.hasError('required')) {
+        <mat-error>Email is required</mat-error>
+        }
+        @if (email?.hasError('email')) {
+        <mat-error>Invalid email format</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-form-field style="width: 100%">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" placeholder="Password" formControlName="password">
+        @if (password?.hasError('required')) {
+        <mat-error>Password is required</mat-error>
+        }
+        @if (password?.hasError('minlength')) {
+        <mat-error>Password must be at least 6 characters long</mat-error>
+        }
+    </mat-form-field>
+    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+        <button mat-raised-button color="primary" type="submit" style="width: 120px" 
+            (click)="doLogin()">log in</button>
+        <button mat-raised-button color="primary" type="button" style="width: 120px"
+            (click)="cancelLogin()">cancel</button>
+    </div>
+
+</form>
