@@ -81,6 +81,9 @@
   </mat-form-field>
 
   <mat-checkbox formControlName="accept">I accept the terms and conditions</mat-checkbox>
+  @if(accept?.dirty && accept?.hasError('required')) {
+    <mat-error>You must accept the terms and conditions</mat-error>
+  }
   <button mat-raised-button color="primary" type="submit" [disabled]="!profileForm.valid">Submit</button>
   
 </form>

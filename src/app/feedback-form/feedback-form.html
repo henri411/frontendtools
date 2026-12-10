@@ -1,0 +1,10 @@
+<p>feedback-form works!</p>
+<div class="container">
+<form #form1="ngForm" (ngSubmit)="onSubmit(form1)">
+    <mat-form-field class="field-full-width">
+        <mat-label>feedback</mat-label>
+        <textarea matInput name="qText" [(ngModel)]="qText" required minlength="2" placeholder="Feedback"></textarea>
+    </mat-form-field>
+  <button mat-raised-button color="primary" type="submit" [disabled]="form1.invalid">Submit</button>
+</form>
+</div>

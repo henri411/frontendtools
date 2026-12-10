@@ -1,0 +1,54 @@
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; overflow-y: auto;">
+<p>character-list works!</p>
+
+<p>
+  <mat-form-field appearance="outline">
+    <mat-label>Search</mat-label>
+    <input matInput placeholder="Placeholder" [(ngModel)]="searchTerm" name="searchTerm">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+</p>
+<h4></h4>
+<mat-form-field>
+  <mat-label>Category</mat-label>
+  <mat-select [(value)]="selectedValue" (selectionChange)="updateSelection($event.value)">
+      <mat-option value=""> all </mat-option>
+      <mat-option value="?name=princess">Princess</mat-option>
+      <mat-option value="?name=prince">Prince</mat-option>
+      <mat-option value="?name=mouse">Mouse</mat-option>
+      <mat-option value="?name=duck">Duck</mat-option>
+      <mat-option value="?name=dog">Dog</mat-option>
+      <mat-option value="?name=cat">Cat</mat-option>
+  </mat-select>
+</mat-form-field>
+
+<mat-accordion style="display: block; width: 100%;">
+@for (characterData of (characterData$ | async | appFilter : searchTerm); track characterData._id; let i = $index) {
+  <mat-expansion-panel hideToggle [expanded]="i === 0">
+    <mat-expansion-panel-header>
+      <mat-panel-title>{{ characterData._id }}. {{ characterData.name }}</mat-panel-title>
+      <mat-panel-description>{{ characterData.species }} — {{ characterData.status }}</mat-panel-description>
+    </mat-expansion-panel-header>
+    <img [src]="characterData.imageUrl" [alt]="characterData.name" loading="lazy" width="120" height="120">
+    <h3>Films</h3>
+    <ul>
+      @for (film of characterData.films; track film) {
+        <li>{{ film }}</li>
+      }
+    </ul>
+    <h3>TV Shows</h3>
+    <ul>
+      @for (show of characterData.tvShows; track show) {
+        <li>{{ show }}</li>
+      }
+    </ul>
+    <h3>Video Games</h3>
+    <ul>
+      @for (game of characterData.videoGames; track game) {
+        <li>{{ game }}</li>
+      }
+    </ul>
+  </mat-expansion-panel>
+}
+</mat-accordion>
+</div>

@@ -1,0 +1,97 @@
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; overflow-y: auto;">
+    <mat-accordion style="display: block; width: 100%;">
+        @for (frontendinfo of (frontendinfo); track frontendinfo.id; let i = $index) {
+        <mat-expansion-panel disabled expanded>
+            <mat-expansion-panel-header disabled expanded>
+                <mat-panel-title>{{ frontendinfo.id }}. {{ frontendinfo.title }}</mat-panel-title>
+                <mat-panel-description>{{ frontendinfo.author }} — {{ frontendinfo.type }}</mat-panel-description>
+            </mat-expansion-panel-header>
+            <img [src]="frontendinfo.src" [alt]="frontendinfo.name" loading="lazy" width="120" height="180">
+            <mat-panel-title>{{frontendinfo.price}}</mat-panel-title>
+            <button matButton="outlined" (click)=addOne()>+</button>
+            <input class="result" type="text" value="{{frontendinfo.quantity}}" readonly>
+            <button matButton="outlined" (click)=minusOne()>-</button>
+        </mat-expansion-panel>
+        }
+    </mat-accordion>
+</div>
+<div class="asiakastiedot">
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+        <mat-form-field class="field-full-width">
+
+            <mat-label>First Name</mat-label>
+            <input matInput class="inputfield" placeholder="First Name" formControlName="firstName">
+            @if (firstName?.hasError('required')) {
+            <mat-error>First Name is required</mat-error>
+            }
+            @if (firstName?.hasError('minlength')) {
+            <mat-error>First Name must be at least 2 characters long</mat-error>
+            }
+            @if (firstName?.hasError('pattern')) {
+            <mat-error>First Name must contain only letters</mat-error>
+            }
+        </mat-form-field>
+        <mat-form-field class="field-full-width">
+            <mat-label>Last Name</mat-label>
+            <input matInput class="inputfield" placeholder="Last Name" formControlName="lastName">
+            @if (lastName?.hasError('required')) {
+            <mat-error>Last Name is required</mat-error>
+            }
+            @if (lastName?.hasError('minlength')) {
+            <mat-error>Last Name must be at least 2 characters long</mat-error>
+            }
+            @if (lastName?.hasError('pattern')) {
+            <mat-error>Last Name must contain only letters</mat-error>
+            }
+
+
+        </mat-form-field>
+        <mat-form-field class="field-full-width">
+            <mat-label>osoite</mat-label>
+            <input matInput class="inputfield" placeholder="osoite" formControlName="osoite">
+            @if (osoite?.hasError('required')) {
+            <mat-error>osoite is required</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput class="inputfield" placeholder="Email" formControlName="email">
+            @if (email?.hasError('required')) {
+            <mat-error>Email is required</mat-error>
+            }
+            @if (email?.hasError('email')) {
+            <mat-error>Invalid email format</mat-error>
+            }
+
+        </mat-form-field>
+        <mat-form-field class="field-full-width">
+            <mat-label>kaupunni</mat-label>
+            <input matInput class="inputfield" placeholder="kaupunki" formControlName="kaupunki">
+            @if (kaupunki?.hasError('required')) {
+            <mat-error>kaupunki is required</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field class="field-full-width">
+            <mat-label>puhelin</mat-label>
+            <input matInput class="inputfield" placeholder="puhelin" formControlName="puhelin">
+            @if (puhelin?.hasError('required')) {
+            <mat-error>puhelin is required</mat-error>
+            }
+            @if (puhelin?.hasError('minlength')) {
+            <mat-error>puhelin numero must be 8 numbers long</mat-error>
+            }
+
+        </mat-form-field>
+
+        <mat-checkbox formControlName="accept">I accept the terms and conditions</mat-checkbox>
+        @if(accept?.dirty && accept?.hasError('required')) { //en saanut näitä erroreita pois mutta lähetys toimi siitä riippumatta
+        <mat-error>You must accept the terms and conditions</mat-error>
+        }
+        <button mat-raised-button color="primary" type="submit" [disabled]="!profileForm.valid">Submit</button>
+
+    </form>
+
+</div>

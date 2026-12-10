@@ -1,0 +1,23 @@
+<p>toolbar works!</p>
+<mat-toolbar>
+    <button mat-button [matMenuTriggerFor]="menu">
+        <mat-icon>menu ikon</mat-icon>
+    </button>
+    otsikko
+</mat-toolbar>
+
+<mat-menu #menu="matMenu">
+
+    <button mat-menu-item routerLink="/reactive-form">
+        reactive-form
+    </button>
+
+    <button mat-menu-item routerLink="/calculator">
+        calculator
+    </button>
+
+    <button mat-menu-item routerLink="/feedback-form">
+        feedback-form
+    </button>
+
+</mat-menu>
