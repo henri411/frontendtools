@@ -1,11 +1,10 @@
 .container {
-    position:absolute;
-    margin:auto;
+    position: fixed;
+    top: 10%;
+    left: 10%;
     justify-content: center;
     text-align: center;
     background-color: lightblue;
-    padding: 15px;
+    padding: 10px;
     border-radius: 10px;
-    top:-10px;
-    
 }

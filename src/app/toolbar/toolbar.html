@@ -1,13 +1,27 @@
-<p>toolbar works!</p>
 <mat-toolbar>
-    <button mat-button [matMenuTriggerFor]="menu">
-        <mat-icon>menu ikon</mat-icon>
+    <button mat-button [matMenuTriggerFor]="menu" aria-label="Open navigation menu">
+        <mat-icon>menu</mat-icon>
     </button>
-    otsikko
+    <span class="toolbar-title">otsikko</span>
+    <span class="toolbar-spacer" aria-hidden="true"></span>
+
+
+<div class="user-info">
+    @if(!userEmail$ || !(userEmail$ | async)) {
+    <a class="loginnappi" routerLink="/login" routerLinkActive="active"> <!--login toimii email: t@t.fi salasana: testi123 firebaseen lisätyllä accountilla-->
+        <button mat-button>{{loginText}}</button>
+    </a>
+    }
+    @if (userEmail$ && (userEmail$ | async)) {
+    <div>
+        <span class="user-email">{{userEmail$ | async}}</span>
+        <button mat-button (click)="this.authService.logout()">{{logoutText}}</button>
+    </div>
+    }
+    </div>
 </mat-toolbar>
 
 <mat-menu #menu="matMenu">
-
     <button mat-menu-item routerLink="/reactive-form">
         reactive-form
     </button>
@@ -16,8 +30,14 @@
         calculator
     </button>
 
+    <button mat-menu-item routerLink="/character-list">
+        character-list
+    </button>
+
     <button mat-menu-item routerLink="/feedback-form">
         feedback-form
     </button>
-
+     <button mat-menu-item routerLink="/templatedriven">
+       template driven form
+    </button>
 </mat-menu>

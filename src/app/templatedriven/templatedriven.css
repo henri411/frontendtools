@@ -1,0 +1,15 @@
+:host {
+	position: fixed;
+	top: 0;
+	left: 0;
+	margin: 0;
+	padding-top: 100px;
+}
+.inputfield{
+    margin: 5px;        
+	display: block;
+}
+
+.field-full-width{
+	width: 100%;
+}

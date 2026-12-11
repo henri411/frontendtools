@@ -1,5 +1,32 @@
 # Frontendtools
 
+
+
+
+
+
+
+login toimii email: t@t.fi salasana: testi123 firebaseen lisätyllä accountilla
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
 
 ## Development server

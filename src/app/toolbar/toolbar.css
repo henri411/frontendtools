@@ -1,0 +1,45 @@
+
+    :host {
+        --toolbar-background: #852592;
+        --toolbar-color: #ffffff;
+        --toolbar-height: 64px;
+        display: block;
+        font-family: Roboto, Arial, sans-serif;
+    }
+
+    mat-toolbar {
+        min-height: var(--toolbar-height);
+        height: var(--toolbar-height);
+        background: var(--toolbar-background);
+        color: var(--toolbar-color);
+        box-sizing: border-box;
+        padding: 0 24px;
+        margin-bottom: 16px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .toolbar-spacer {
+        height: var(--toolbar-height);
+    }
+
+    mat-toolbar button[mat-button] {
+        color: var(--toolbar-color);
+    }
+
+    .toolbar-title {
+        margin-left: 26px;
+        font-size: 20px;
+        font-weight: 500;
+    }
+
+.loginnappi {
+    position: absolute;
+    right: 24px;
+}
+.user-info {
+    position: absolute;
+    right: 24px;
+    display: flex;
+    align-items: center;
+}

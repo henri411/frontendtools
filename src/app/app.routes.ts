@@ -10,9 +10,11 @@ import { Login } from './login/login';
 import { AdminPage } from './admin-page/admin-page';
 import { authGuard } from './services/auth-guard';
 import { Frontendtentti } from './frontendtentti/frontendtentti';
+import { Templatedriven } from './templatedriven/templatedriven';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/reactive-form', pathMatch: 'full'}, // Empty path
+  {path: 'templatedriven', component: Templatedriven}, // Template Driven Form path
   {path: 'reactive-form', component: ReactiveForm}, // Reactive Form path
   {path: 'calculator', component: Calculator}, // Calculator path
   {path: 'feedback', component: Feedback}, // Feedback path

@@ -1,5 +1,5 @@
 <p>reactive-form works!</p>
-<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
 
   <mat-form-field class="field-full-width">
 
@@ -81,10 +81,10 @@
   </mat-form-field>
 
   <mat-checkbox formControlName="accept">I accept the terms and conditions</mat-checkbox>
+  <button mat-raised-button color="primary" type="submit" [disabled]="!profileForm.valid" style="display: block; margin-top: 16px;">Submit</button>
   @if(accept?.dirty && accept?.hasError('required')) {
     <mat-error>You must accept the terms and conditions</mat-error>
   }
-  <button mat-raised-button color="primary" type="submit" [disabled]="!profileForm.valid">Submit</button>
   
 </form>
 

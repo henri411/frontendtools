@@ -1,0 +1,38 @@
+<form (ngSubmit)="onSubmit(form1)" #form1="ngForm">
+    <mat-form-field class="field-full-width">
+        <input matInput placeholder="first name" name="firstName" [(ngModel)]="person.firstName" #fname="ngModel"
+            required minlength="2" pattern="^[a-öA-Ö]*$">
+
+        @if (fname.invalid && (fname.dirty || fname.touched)) {
+        @if (fname.hasError('required')) {
+        <mat-error>Enter your first name</mat-error>
+        }
+        @if (fname.hasError('minlength')) {
+        <mat-error>Minimum 2 characters required</mat-error>
+        }
+        @if (fname.hasError('pattern')) {
+        <mat-error>Must be valid name</mat-error>
+        }
+        }
+    </mat-form-field>
+
+    <mat-form-field class="field-full-width">
+        <input matInput type="password" placeholder="password" name="password1" ngModel #pwrd="ngModel" required>
+    </mat-form-field>
+
+    <mat-form-field class="field-full-width">
+        <input matInput type="password" placeholder="confirm password" name="password2" ngModel pattern="{{pwrd.value}}"
+            #pwrd2="ngModel" required>
+
+        @if (pwrd2.touched && pwrd2.hasError('pattern')) {
+        <mat-error>Passwords do not match</mat-error>
+        }
+    </mat-form-field>
+
+    <input type="checkbox" id="accept" name="accept" [(ngModel)]="person.accept" #accept="ngModel" required>
+    <label for="accept">Accept terms and conditions</label>
+
+    <button matButton="filled" type="submit" [disabled]="form1.invalid">
+        Submit
+    </button>
+</form>
