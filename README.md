@@ -1,15 +1,21 @@
 # Frontendtools
 
+verkkosivu johon on luotu erinlaisia formeja ja ominaisuuksia 
+tarkoituksena ollut näiden ominaisuuksien käyttöönotton harjoittaminen
+
+angular versiot kunnos niin ng serve --open terminaaliin avaa sivuston default browserissa.
 
 
 
 
-
+loggaus admin tilaa toimii -->
 
 login toimii email: t@t.fi salasana: testi123 firebaseen lisätyllä accountilla
 
 
+log in ja log out tapahtuvat toolbaarissa oikealla.
 
+admin sivustolla ei tällä hetkellä ominaisuuksia
 
 
 
